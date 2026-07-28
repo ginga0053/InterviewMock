@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-46fe671f-7367-4676-b5c2-1e89174fad25/styles.css">
+<style>
+  @keyframes bar{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+  @keyframes blk{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1);opacity:1}}
+  @keyframes sqring{0%{transform:scale(.35);opacity:.75}100%{transform:scale(1.35);opacity:0}}
+  @keyframes sqbreathe{0%,100%{transform:scale(.86);opacity:.55}50%{transform:scale(1.02);opacity:.95}}
+  @keyframes dotup{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-7px);opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes fadein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @keyframes slidein{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+  @keyframes track{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+  html,body{margin:0}
+</style>
+</helmet>
+
+{{ demoPanel }}
+
+<sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+<div style="max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,5vw,40px)">
+  <div style="display:flex;align-items:center;gap:11px;margin-bottom:clamp(28px,5vw,44px)">
+    <span style="width:18px;height:18px;background:var(--color-accent);display:block"></span>
+    <span style="font-family:var(--font-heading);font-weight:800;font-size:15px;letter-spacing:.02em">面接リハーサル</span>
+  </div>
+  <h1 style="font-size:clamp(34px,5.5vw,48px);margin:0 0 16px;max-width:16ch;text-wrap:balance">落ち着いて、模擬面接。</h1>
+  <p style="font-size:clamp(16px,2vw,18px);max-width:50ch;margin:0 0 20px;line-height:1.7;text-wrap:pretty">AI面接官とリアルタイムで模擬面接ができます。これまでのご経歴やご経験について、会話をしながらお伺いします。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--color-neutral-700)">
+    <span style="display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>所要 5分</span>
+    <span style="display:inline-flex;align-items:center;gap:7px">自然な会話形式</span>
+  </div>
+  <div style="margin-top:clamp(28px,5vw,44px)">
+    <sc-if value="{{ micUnchecked }}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--color-divider);background:var(--color-neutral-100)">
+      <span style="width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--color-neutral-700)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">マイクは未確認です</span><span class="text-muted" style="font-size:12px">面接の前にマイクを確認しましょう。</span></div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ micChecking }}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--color-divider);background:var(--color-neutral-100)">
+      <span style="width:34px;height:34px;display:grid;place-items:center;flex:none"><span style="width:20px;height:20px;border:3px solid var(--color-neutral-300);border-top-color:var(--color-neutral-700);animation:spin .8s linear infinite"></span></span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">マイクを確認しています…</span><span class="text-muted" style="font-size:12px">ブラウザの許可ダイアログに応答してください。</span></div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ micAvailable }}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--color-divider);background:var(--color-neutral-100)">
+      <span style="width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--color-accent)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">マイクを利用できます</span><span class="text-muted" style="font-size:12px">準備ができました。面接を始められます。</span></div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ micDenied }}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--color-divider);background:var(--color-accent-100)">
+      <span style="width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--color-accent-700)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px;color:var(--color-accent-800)">マイクの使用が許可されていません</span><span style="font-size:12px;color:var(--color-accent-800);opacity:.85">ブラウザの設定でマイクを許可してから、もう一度お試しください。</span></div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ micNotFound }}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--color-divider);background:var(--color-accent-100)">
+      <span style="width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--color-accent-700)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="2" x2="22" y1="2" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px;color:var(--color-accent-800)">マイクが見つかりません</span><span style="font-size:12px;color:var(--color-accent-800);opacity:.85">マイクが接続されているかご確認のうえ、再確認してください。</span></div>
+    </div>
+    </sc-if>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+    <button class="btn btn-secondary" onClick="{{ onCheckMic }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>マイクを確認</button>
+    <button class="btn btn-primary" onClick="{{ onStart }}">面接を始める<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="text-muted" style="font-size:12px;margin-top:28px;max-width:56ch">このアプリは練習用であり、採用結果を判定するものではありません。安心して、いつも通りにお話しください。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInterview }}">
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:14px clamp(16px,4vw,32px);border-bottom:2px solid var(--color-divider)">
+    <span style="display:flex;align-items:center;gap:9px;margin-right:auto"><span style="width:14px;height:14px;background:var(--color-accent);display:block"></span><span style="font-family:var(--font-heading);font-weight:800;font-size:14px">面接リハーサル</span></span>
+    <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px">
+      <sc-if value="{{ connConnecting }}"><span style="width:8px;height:8px;background:var(--color-neutral-400);display:block"></span>接続しています</sc-if>
+      <sc-if value="{{ connConnected }}"><span style="width:8px;height:8px;background:var(--color-text);display:block"></span>接続済み</sc-if>
+      <sc-if value="{{ connEnding }}"><span style="width:8px;height:8px;background:var(--color-neutral-400);display:block"></span>終了処理中</sc-if>
+      <sc-if value="{{ connError }}"><span style="width:8px;height:8px;background:var(--color-accent);display:block"></span>接続エラー</sc-if>
+    </span>
+    <span class="text-muted" style="display:inline-flex;align-items:center;gap:6px;font-size:12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>マイク オン</span>
+    <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-weight:800;font-size:clamp(20px,3vw,26px);font-variant-numeric:tabular-nums">
+      <sc-if value="{{ isFinalMinute }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="color:var(--color-accent-700)">{{ timerStr }}</span></sc-if>
+      <sc-if value="{{ notFinalMinute }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style="opacity:.55"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>{{ timerStr }}</span></sc-if>
+    </span>
+  </div>
+
+  <sc-if value="{{ isFinalMinute }}">
+  <div style="display:flex;align-items:center;gap:10px;padding:11px clamp(16px,4vw,32px);background:var(--color-accent-100);border-bottom:1px solid var(--color-divider);font-size:13px;color:var(--color-accent-800);animation:fadein .35s ease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>まもなく終了します（残り約1分）。今のお話でひと区切りつけていきましょう。</div>
+  </sc-if>
+  <sc-if value="{{ interviewError }}">
+  <div style="display:flex;align-items:center;gap:10px;padding:11px clamp(16px,4vw,32px);background:var(--color-accent-100);border-bottom:1px solid var(--color-divider);font-size:13px;color:var(--color-accent-800)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style="flex:none"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>接続が不安定です。再接続しています。会話はそのまま続けていただけます。</div>
+  </sc-if>
+
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vw,40px);padding:clamp(28px,5vw,56px) clamp(20px,5vw,40px)">
+    <div style="display:grid;place-items:center;height:120px">{{ vizEl }}</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center">
+      <span style="font-family:var(--font-heading);font-weight:800;font-size:clamp(19px,2.6vw,23px)">{{ stateLabel }}</span>
+      <span class="text-muted" style="font-size:13px;max-width:36ch">{{ stateHint }}</span>
+    </div>
+    <sc-if value="{{ showUtterance }}">
+    <div style="width:min(640px,100%);text-align:left;display:flex;flex-direction:column;gap:22px">
+      <div>
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--color-accent);margin-bottom:7px">AI面接官</div>
+        <p style="font-size:clamp(19px,2.4vw,25px);line-height:1.55;margin:0;text-wrap:pretty">{{ aiUtterance }}</p>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--color-neutral-600);margin-bottom:7px">あなた</div>
+        <p style="font-size:15px;line-height:1.65;margin:0;color:var(--color-neutral-700);text-wrap:pretty">{{ userUtterance }}</p>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px clamp(16px,4vw,32px);border-top:2px solid var(--color-divider)">
+    <button class="btn btn-ghost" onClick="{{ onToggleTranscript }}" style="padding-inline:var(--space-2)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>文字起こしを開く</button>
+    <span style="flex:1"></span>
+    <button class="btn btn-secondary" onClick="{{ onEndRequest }}">面接を終了</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEvaluating }}">
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px;text-align:center">
+  <div style="position:relative;width:110px;height:110px;display:grid;place-items:center">
+    <span style="position:absolute;width:100px;height:100px;border:2px solid var(--color-accent);animation:sqring 1.9s ease-out infinite"></span>
+    <span style="position:absolute;width:100px;height:100px;border:2px solid var(--color-accent);animation:sqring 1.9s ease-out .95s infinite"></span>
+    <span style="width:44px;height:44px;background:var(--color-accent);animation:sqbreathe 1.9s ease-in-out infinite"></span>
+  </div>
+  <h2 style="margin:0;font-size:clamp(24px,3.5vw,32px)">面接内容を振り返っています</h2>
+  <p class="text-muted" style="margin:0;max-width:44ch;font-size:15px">会話の内容は保存されています。フィードバックを作成していますので、少しだけお待ちください。</p>
+  <div style="width:min(320px,80%);height:4px;background:var(--color-neutral-200);overflow:hidden"><div style="height:100%;width:32%;background:var(--color-accent);animation:track 1.4s ease-in-out infinite"></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResults }}">
+<div style="max-width:840px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,5vw,40px)">
+  <div style="display:flex;align-items:center;gap:11px;margin-bottom:clamp(24px,4vw,36px)">
+    <span style="width:16px;height:16px;background:var(--color-accent);display:block"></span>
+    <span style="font-family:var(--font-heading);font-weight:800;font-size:14px">面接リハーサル</span>
+    <span class="tag tag-neutral" style="margin-left:auto">面接完了</span>
+  </div>
+  <h1 style="font-size:clamp(30px,5vw,44px);margin:0 0 10px">おつかれさまでした。</h1>
+  <div class="text-muted" style="font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px">
+    <span>面接時間　<span style="color:var(--color-text);font-weight:800;font-variant-numeric:tabular-nums">05:00</span></span>
+    <span>形式　自然な会話形式</span>
+  </div>
+  <hr class="hr">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--color-accent);margin-bottom:10px">総評</div>
+  <p style="font-size:clamp(16px,2vw,18px);line-height:1.7;margin:0;max-width:64ch;text-wrap:pretty">{{ summaryText }}</p>
+  <hr class="hr">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,4vw,40px)">
+    <div>
+      <h3 style="font-size:19px;margin:0 0 4px">よかった点</h3>
+      <p class="text-muted" style="font-size:12px;margin:0 0 8px">今回うまくできていたところです。</p>
+      <ul style="list-style:none;margin:0;padding:0">
+        <sc-for list="{{ goodList }}" as="item" hint-placeholder-count="3">
+        <li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--color-divider);align-items:flex-start"><span style="width:8px;height:8px;background:var(--color-accent);margin-top:8px;flex:none"></span><span style="font-size:14px;line-height:1.6">{{ item.text }}</span></li>
+        </sc-for>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 4px">次に伸ばせる点</h3>
+      <p class="text-muted" style="font-size:12px;margin:0 0 8px">できていない点ではなく、次の練習で伸びるところです。</p>
+      <ul style="list-style:none;margin:0;padding:0">
+        <sc-for list="{{ growList }}" as="item" hint-placeholder-count="3">
+        <li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--color-divider);align-items:flex-start"><span style="width:8px;height:8px;background:var(--color-neutral-700);margin-top:8px;flex:none"></span><span style="font-size:14px;line-height:1.6">{{ item.text }}</span></li>
+        </sc-for>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 4px">次回の練習課題</h3>
+      <p class="text-muted" style="font-size:12px;margin:0 0 8px">次の面接練習で試してみましょう。</p>
+      <ul style="list-style:none;margin:0;padding:0">
+        <sc-for list="{{ taskList }}" as="item" hint-placeholder-count="3">
+        <li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--color-divider);align-items:flex-start"><span style="width:8px;height:8px;border:2px solid var(--color-accent);margin-top:7px;flex:none;box-sizing:border-box"></span><span style="font-size:14px;line-height:1.6">{{ item.text }}</span></li>
+        </sc-for>
+      </ul>
+    </div>
+  </div>
+  <hr class="hr">
+  <button class="btn btn-secondary btn-block" onClick="{{ onToggleResult }}" style="justify-content:space-between">会話全文を{{ resultToggleLabel }}
+    <sc-if value="{{ resultOpen }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 15-6-6-6 6"/></svg></sc-if>
+    <sc-if value="{{ resultClosed }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg></sc-if>
+  </button>
+  <sc-if value="{{ resultOpen }}">
+  <div style="margin-top:8px;border:1px solid var(--color-divider);padding:4px 18px 8px">
+    <sc-for list="{{ transcriptView }}" as="item" hint-placeholder-count="3">
+    <div style="display:flex;flex-direction:column;gap:4px;padding-block:14px;border-bottom:1px solid var(--color-divider)">
+      <sc-if value="{{ item.isAi }}"><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);font-weight:800">AI面接官</span></sc-if>
+      <sc-if value="{{ item.notAi }}"><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:800">あなた</span></sc-if>
+      <span style="font-size:14px;line-height:1.65">{{ item.text }}</span>
+    </div>
+    </sc-for>
+  </div>
+  </sc-if>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+    <button class="btn btn-primary" onClick="{{ onRestart }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 2v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/></svg>もう一度面接する</button>
+    <button class="btn btn-secondary" onClick="{{ onBackStart }}">最初の画面へ戻る</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isError }}">
+<div style="max-width:560px;margin:0 auto;padding:clamp(40px,10vh,120px) 24px;min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+  <span style="width:48px;height:48px;display:grid;place-items:center;background:var(--color-accent-100);color:var(--color-accent-700);margin-bottom:22px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+  <h1 style="font-size:clamp(26px,4vw,36px);margin:0 0 12px">{{ errTitle }}</h1>
+  <p class="text-muted" style="font-size:16px;line-height:1.7;margin:0 0 28px;max-width:52ch">{{ errDesc }}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <button class="btn btn-primary" onClick="{{ onRetry }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 2v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/></svg>再試行</button>
+    <sc-if value="{{ errShowTranscript }}"><button class="btn btn-secondary" onClick="{{ onViewTranscript }}">取得済みの会話を見る</button></sc-if>
+    <button class="btn btn-secondary" onClick="{{ onBackStart }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>最初の画面へ戻る</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ transcriptOpen }}">
+<div style="position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end">
+  <div onClick="{{ onCloseTranscript }}" style="position:absolute;inset:0;background:color-mix(in srgb, var(--color-neutral-900) 42%, transparent)"></div>
+  <aside style="position:relative;width:min(400px,100%);height:100%;background:var(--color-surface);border-left:2px solid var(--color-divider);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:slidein .28s ease">
+    <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:2px solid var(--color-divider)">
+      <div style="display:flex;flex-direction:column;gap:2px;margin-right:auto"><span style="font-family:var(--font-heading);font-weight:800;font-size:16px">会話の文字起こし</span><span class="text-muted" style="font-size:11px">面接と並行して記録されています</span></div>
+      <button class="btn btn-icon btn-secondary" onClick="{{ onCloseTranscript }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div style="overflow:auto;padding:0 20px 24px;flex:1">
+      <sc-for list="{{ transcriptView }}" as="item" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:4px;padding-block:15px;border-bottom:1px solid var(--color-divider)">
+        <sc-if value="{{ item.isAi }}"><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);font-weight:800">AI面接官</span></sc-if>
+        <sc-if value="{{ item.notAi }}"><span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:800">あなた</span></sc-if>
+        <span style="font-size:14px;line-height:1.65">{{ item.text }}</span>
+      </div>
+      </sc-for>
+    </div>
+  </aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ showEndDialog }}">
+<div class="dialog-backdrop" style="z-index:80">
+  <div class="dialog">
+    <div class="dialog-title">面接を終了しますか？</div>
+    <p class="dialog-body">終了すると会話がひと区切りとなり、フィードバックの作成に進みます。まだお話しになりたいことがあれば、このまま面接を続けられます。</p>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" onClick="{{ onCancelEnd }}">面接を続ける</button>
+      <button class="btn btn-primary" onClick="{{ onConfirmEnd }}">終了してフィードバックを見る</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:800},&quot;showDemoPanel&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;確認用&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ec3013&quot;,&quot;options&quot;:[&quot;#ec3013&quot;,&quot;#1f4fd8&quot;,&quot;#0f7a5a&quot;,&quot;#5b3fd8&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;テーマ&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'start',
+    micState: 'unchecked',
+    interviewState: 'connecting',
+    vizStyle: 'bars',
+    transcriptOpen: false,
+    resultOpen: false,
+    showEndDialog: false,
+    errorType: 'connect',
+    timeLeft: 300,
+    demoOpen: true,
+  };
+
+  transcript = [
+    { role: 'ai', text: '本日はよろしくお願いします。まず、これまでのご経歴を簡単に教えてください。' },
+    { role: 'user', text: 'これまで主にWebアプリケーションの開発を担当してきました。' },
+    { role: 'ai', text: 'その中で、特にご自身の担当範囲が広かったプロジェクトについて教えていただけますか？' },
+  ];
+
+  results = {
+    summary: '全体を通して落ち着いて受け答えができていました。ご自身の経験を、具体的な例を交えて丁寧に伝えようとする姿勢が伝わってきます。話の要点を先に示すことを意識すると、内容がより分かりやすく相手に届くはずです。',
+    good: [
+      '落ち着いた声のトーンで、最後まで丁寧に受け答えできていました。',
+      'ご自身の担当領域を、具体的な例を交えて説明できていました。',
+      '相手の質問をよく聞いてから答える姿勢が見られました。',
+    ],
+    grow: [
+      '結論を先に述べてから理由を続けると、より伝わりやすくなります。',
+      '具体的な数字や成果を一つ加えると、説得力が高まります。',
+      '一つの回答を少し短くまとめると、会話にリズムが生まれます。',
+    ],
+    tasks: [
+      '自己紹介を60秒でまとめる練習をしてみましょう。',
+      '担当プロジェクトを「課題・行動・結果」で整理してみましょう。',
+      '想定質問に対して、結論から話す練習を取り入れてみましょう。',
+    ],
+  };
+
+  componentDidMount() {
+    this.applyAccent();
+    this._iv = setInterval(() => {
+      const s = this.state;
+      if (s.screen === 'interview' && !s.showEndDialog &&
+          ['listening', 'user', 'thinking', 'ai'].includes(s.interviewState) && s.timeLeft > 0) {
+        const t = s.timeLeft - 1;
+        if (t <= 0) { this.setState({ timeLeft: 0 }); this.finish(); }
+        else this.setState({ timeLeft: t });
+      }
+    }, 1000);
+  }
+  componentDidUpdate(prev) { if (prev && prev.__accent !== this.props.accent) this.applyAccent(); }
+  componentWillUnmount() {
+    clearInterval(this._iv);
+    [this._mt, this._ct, this._ft, this._ft2].forEach(t => clearTimeout(t));
+  }
+  applyAccent() { if (this.props.accent) document.documentElement.style.setProperty('--color-accent', this.props.accent); }
+
+  checkMic() {
+    this.setState({ micState: 'checking' });
+    clearTimeout(this._mt);
+    this._mt = setTimeout(() => this.setState({ micState: 'available' }), 1300);
+  }
+  startInterview() {
+    this.setState({ screen: 'interview', interviewState: 'connecting', timeLeft: 300, transcriptOpen: false });
+    clearTimeout(this._ct);
+    this._ct = setTimeout(() => this.setState({ interviewState: 'listening' }), 1500);
+  }
+  requestEnd() { this.setState({ showEndDialog: true }); }
+  cancelEnd() { this.setState({ showEndDialog: false }); }
+  confirmEnd() {
+    this.setState({ showEndDialog: false, interviewState: 'ending' });
+    clearTimeout(this._ft);
+    this._ft = setTimeout(() => this.finish(), 900);
+  }
+  finish() {
+    this.setState({ screen: 'evaluating' });
+    clearTimeout(this._ft2);
+    this._ft2 = setTimeout(() => this.setState({ screen: 'results', resultOpen: false }), 2700);
+  }
+  restart() {
+    this.setState({ screen: 'start', micState: 'available', interviewState: 'connecting',
+      timeLeft: 300, transcriptOpen: false, resultOpen: false, showEndDialog: false });
+  }
+  retry() {
+    const t = this.state.errorType;
+    if (t === 'mic') { this.setState({ screen: 'start' }); this.checkMic(); }
+    else if (t === 'feedback') { this.finish(); }
+    else this.startInterview();
+  }
+  demo(act, val) {
+    const s = this.state;
+    if (act === 'screen') this.setState({ screen: val, showEndDialog: false });
+    else if (act === 'mic') this.setState({ micState: val });
+    else if (act === 'istate') this.setState({ screen: 'interview', interviewState: val, showEndDialog: false });
+    else if (act === 'viz') this.setState({ vizStyle: val });
+    else if (act === 'error') this.setState({ screen: 'error', errorType: val });
+    else if (act === 'time') this.setState({ timeLeft: val === 'final' ? 58 : 300 });
+    else if (act === 'transcript') this.setState({ transcriptOpen: !s.transcriptOpen });
+  }
+
+  buildViz(style, mode) {
+    const R = React.createElement;
+    const accent = 'var(--color-accent)', ink = 'var(--color-neutral-800)', faint = 'var(--color-neutral-400)';
+    if (mode === 'connecting' || mode === 'ending') {
+      const c = mode === 'ending' ? accent : faint;
+      return R('div', { style: { width: '56px', height: '56px', border: '3px solid var(--color-neutral-300)', borderTopColor: c, animation: 'spin .9s linear infinite' } });
+    }
+    if (mode === 'thinking') {
+      return R('div', { style: { display: 'flex', gap: '11px', alignItems: 'center', height: '96px' } },
+        [0, 1, 2].map(i => R('span', { key: i, style: { width: '16px', height: '16px', background: accent, animation: `dotup 1s ease-in-out ${i * 0.18}s infinite` } })));
+    }
+    const active = mode === 'ai' || mode === 'user';
+    const color = mode === 'ai' ? accent : mode === 'user' ? ink : faint;
+    if (style === 'bars') {
+      const bars = [];
+      for (let i = 0; i < 28; i++) {
+        const d = 0.55 + ((i * 37) % 9) * 0.06, dl = ((i * 53) % 20) * 0.05;
+        bars.push(R('span', { key: i, style: { width: '4px', height: '100%', background: color, transformOrigin: 'center', transform: active ? undefined : 'scaleY(0.16)', opacity: active ? 1 : 0.4, animation: active ? `bar ${d}s ease-in-out ${dl}s infinite` : 'none', transition: 'opacity .3s' } }));
+      }
+      return R('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', height: '96px', width: 'min(360px,82vw)' } }, bars);
+    }
+    if (style === 'blocks') {
+      const blks = [];
+      for (let i = 0; i < 7; i++) blks.push(R('span', { key: i, style: { width: '22px', height: '22px', background: color, transform: active ? undefined : 'scale(0.55)', opacity: active ? 1 : 0.4, animation: active ? `blk 1.1s ease-in-out ${i * 0.12}s infinite` : 'none', transition: 'all .3s' } }));
+      return R('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '11px', height: '96px' } }, blks);
+    }
+    return R('div', { style: { position: 'relative', width: '120px', height: '120px', display: 'grid', placeItems: 'center' } },
+      active ? R('span', { key: 'r1', style: { position: 'absolute', width: '116px', height: '116px', border: `2px solid ${color}`, animation: 'sqring 1.6s ease-out infinite' } }) : null,
+      active ? R('span', { key: 'r2', style: { position: 'absolute', width: '116px', height: '116px', border: `2px solid ${color}`, animation: 'sqring 1.6s ease-out .8s infinite' } }) : null,
+      R('span', { key: 'core', style: { width: '52px', height: '52px', background: color, opacity: active ? 0.95 : 0.45, animation: `sqbreathe ${active ? '1.4s' : '3.6s'} ease-in-out infinite` } }));
+  }
+
+  buildDemoPanel() {
+    const R = React.createElement, s = this.state;
+    const wrap = { position: 'fixed', top: '12px', right: '12px', zIndex: 90, fontFamily: 'var(--font-body)' };
+    if (!s.demoOpen) {
+      return R('div', { style: wrap },
+        R('button', { onClick: () => this.setState({ demoOpen: true }), style: { fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '12px', padding: '8px 12px', background: 'var(--color-text)', color: 'var(--color-bg)', border: 'none', cursor: 'pointer' } }, 'デモパネル'));
+    }
+    const item = (label, active, onClick) => R('button', { key: label, onClick, style: { fontFamily: 'var(--font-body)', fontSize: '11px', lineHeight: 1.2, padding: '5px 8px', cursor: 'pointer', border: '1px solid ' + (active ? 'var(--color-accent)' : 'var(--color-divider)'), background: active ? 'var(--color-accent)' : 'transparent', color: active ? 'var(--color-bg)' : 'var(--color-text)' } }, label);
+    const group = (title, kids) => R('div', { key: title, style: { marginBottom: '12px' } },
+      R('div', { style: { fontSize: '10px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--color-neutral-600)', fontWeight: 800, marginBottom: '6px' } }, title),
+      R('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '5px' } }, kids));
+    const map = (arr, act, isActive, dispatch) => arr.map(([l, v]) => item(l, isActive(v), () => dispatch(v)));
+    return R('div', { style: { ...wrap, width: '240px', maxHeight: '92vh', overflow: 'auto', background: 'var(--color-surface)', border: '1px solid var(--color-divider)', boxShadow: 'var(--shadow-lg)', padding: '14px' } },
+      R('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' } },
+        R('span', { style: { fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '13px' } }, 'デモパネル'),
+        R('button', { onClick: () => this.setState({ demoOpen: false }), style: { border: 'none', background: 'transparent', cursor: 'pointer', fontSize: '15px', lineHeight: 1, color: 'var(--color-text)' } }, '✕')),
+      R('div', { style: { fontSize: '10px', color: 'var(--color-neutral-600)', marginBottom: '12px', lineHeight: 1.5 } }, '確認用：各画面と状態を切り替えられます'),
+      group('画面', map([['開始', 'start'], ['面接', 'interview'], ['評価生成中', 'evaluating'], ['結果', 'results'], ['エラー', 'error']], 'screen', v => s.screen === v, v => this.demo('screen', v))),
+      group('マイク状態（開始画面）', map([['未確認', 'unchecked'], ['確認中', 'checking'], ['利用可能', 'available'], ['許可拒否', 'denied'], ['見つからない', 'notfound']], 'mic', v => s.micState === v, v => this.demo('mic', v))),
+      group('面接の状態', map([['接続中', 'connecting'], ['聞いている', 'listening'], ['あなたが話す', 'user'], ['考えている', 'thinking'], ['AIが話す', 'ai'], ['終了処理', 'ending'], ['接続エラー', 'error']], 'istate', v => s.interviewState === v, v => this.demo('istate', v))),
+      group('ビジュアライザー', map([['バー', 'bars'], ['ブロック', 'blocks'], ['フレーム', 'frame']], 'viz', v => s.vizStyle === v, v => this.demo('viz', v))),
+      group('残り時間', [item('5:00', s.timeLeft > 60, () => this.demo('time', 'full')), item('残り1分', s.timeLeft <= 60, () => this.demo('time', 'final'))]),
+      group('エラー種別', map([['マイク不許可', 'mic'], ['接続失敗', 'connect'], ['接続切断', 'dropped'], ['生成失敗', 'feedback']], 'error', v => s.screen === 'error' && s.errorType === v, v => this.demo('error', v))),
+      group('その他', [item('文字起こし切替', s.transcriptOpen, () => this.demo('transcript')), item('リセット', false, () => this.restart())]));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const is = s.interviewState;
+    const stateMap = {
+      connecting: { label: '接続しています', hint: 'AI面接官と接続しています。少々お待ちください。', mode: 'connecting' },
+      listening: { label: 'AIが聞いています', hint: 'あなたの発言をお待ちしています。ゆっくりお話しください。', mode: 'idle' },
+      user: { label: 'あなたが話しています', hint: 'あなたの声を認識しています。', mode: 'user' },
+      thinking: { label: 'AIが考えています', hint: 'いまのお話を整理しています。', mode: 'thinking' },
+      ai: { label: 'AI面接官が話しています', hint: '落ち着いて聞きましょう。', mode: 'ai' },
+      ending: { label: '面接を終了しています', hint: '会話を保存しています。', mode: 'ending' },
+      error: { label: '接続エラー', hint: '再接続しています。会話はそのまま続けられます。', mode: 'connecting' },
+    };
+    const sm = stateMap[is] || stateMap.connecting;
+    const errMap = {
+      mic: { title: 'マイクを利用できません', desc: 'マイクの使用が許可されていないため、面接を始められません。ブラウザの設定でマイクの使用を許可してから、もう一度お試しください。' },
+      connect: { title: 'AI面接官に接続できません', desc: 'ただいま接続が混み合っているか、通信が不安定なようです。少し時間をおいてから、もう一度お試しください。' },
+      dropped: { title: '接続が途切れました', desc: '面接の途中で接続が切れてしまいました。ここまでの会話は保存されています。もう一度接続するか、これまでの内容をご確認いただけます。' },
+      feedback: { title: 'フィードバックを作成できませんでした', desc: '面接内容の振り返りに失敗しました。会話の記録は保存されていますので、もう一度お試しいただけます。' },
+    };
+    const em = errMap[s.errorType] || errMap.connect;
+    const mm = Math.floor(s.timeLeft / 60), ss = s.timeLeft % 60;
+    const timerStr = mm + ':' + String(ss).padStart(2, '0');
+    const finalMinute = s.screen === 'interview' && s.timeLeft <= 60 && s.timeLeft > 0;
+    const view = this.transcript.map(t => ({ text: t.text, isAi: t.role === 'ai', notAi: t.role !== 'ai' }));
+
+    return {
+      demoPanel: (this.props.showDemoPanel ?? true) ? this.buildDemoPanel() : null,
+      __accent: this.props.accent,
+      isStart: s.screen === 'start', isInterview: s.screen === 'interview',
+      isEvaluating: s.screen === 'evaluating', isResults: s.screen === 'results', isError: s.screen === 'error',
+      micUnchecked: s.micState === 'unchecked', micChecking: s.micState === 'checking',
+      micAvailable: s.micState === 'available', micDenied: s.micState === 'denied', micNotFound: s.micState === 'notfound',
+      onCheckMic: () => this.checkMic(), onStart: () => this.startInterview(),
+      vizEl: this.buildViz(s.vizStyle, sm.mode),
+      stateLabel: sm.label, stateHint: sm.hint,
+      connConnecting: is === 'connecting', connEnding: is === 'ending', connError: is === 'error',
+      connConnected: ['listening', 'user', 'thinking', 'ai'].includes(is),
+      interviewError: is === 'error',
+      isFinalMinute: finalMinute, notFinalMinute: !finalMinute, timerStr,
+      showUtterance: ['listening', 'user', 'thinking', 'ai'].includes(is),
+      aiUtterance: 'その中で、特にご自身の担当範囲が広かったプロジェクトについて教えていただけますか？',
+      userUtterance: 'これまで主にWebアプリケーションの開発を担当してきました。',
+      onToggleTranscript: () => this.setState(p => ({ transcriptOpen: !p.transcriptOpen })),
+      onCloseTranscript: () => this.setState({ transcriptOpen: false }),
+      onEndRequest: () => this.requestEnd(),
+      transcriptOpen: s.transcriptOpen, transcriptView: view,
+      showEndDialog: s.showEndDialog, onConfirmEnd: () => this.confirmEnd(), onCancelEnd: () => this.cancelEnd(),
+      summaryText: this.results.summary,
+      goodList: this.results.good.map(text => ({ text })),
+      growList: this.results.grow.map(text => ({ text })),
+      taskList: this.results.tasks.map(text => ({ text })),
+      resultOpen: s.resultOpen, resultClosed: !s.resultOpen,
+      resultToggleLabel: s.resultOpen ? '閉じる' : '表示',
+      onToggleResult: () => this.setState(p => ({ resultOpen: !p.resultOpen })),
+      onRestart: () => this.restart(), onBackStart: () => this.restart(),
+      errTitle: em.title, errDesc: em.desc,
+      errShowTranscript: s.errorType === 'dropped' || s.errorType === 'feedback',
+      onRetry: () => this.retry(), onViewTranscript: () => this.setState({ transcriptOpen: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>
