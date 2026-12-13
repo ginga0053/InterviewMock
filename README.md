@@ -41,6 +41,9 @@ npm run dev
 | `OPENAI_REALTIME_VOICE` | `marin` | 面接官の声 |
 | `OPENAI_TRANSCRIPTION_MODEL` | `gpt-4o-transcribe` | 応募者の音声の文字起こし |
 | `OPENAI_VAD_EAGERNESS` | `low` | 発話終了判定の積極さ（`low` / `auto` / `medium` / `high`） |
+| `RATE_LIMIT_SESSION_REQUESTS` | `5` | 1ウィンドウ内の短期認証情報発行回数 |
+| `RATE_LIMIT_EVALUATION_REQUESTS` | `10` | 1ウィンドウ内の評価生成回数 |
+| `RATE_LIMIT_WINDOW_SECONDS` | `600` | レート制限のウィンドウ秒数 |
 
 既定値は [`lib/openai/config.ts`](lib/openai/config.ts) にまとまっています。モデル名を
 コード中へ散らさず、ここだけを変更してください。
@@ -96,6 +99,35 @@ flowchart LR
 
 `evaluate` は件数・文字数の上限を超えるリクエストを 400 で拒否します。応答は
 JSON Schema で構造化し、UI へ渡す前に再検証します。
+
+両 API はブラウザからのクロスサイトリクエストを拒否し、接続元ごとにレート制限します。
+組み込みのカウンターは単一 Node.js プロセス向けです。複数インスタンスや Serverless へ
+デプロイするときは、信頼できるプロキシで接続元ヘッダーを上書きし、Redis やホスティング
+基盤の共有レート制限も必ず設定してください。OpenAI プロジェクト側の月次予算とアラートも
+併用します。
+
+## プライバシーと安全な利用
+
+- マイク音声は Realtime API、文字起こしはフィードバック生成のため OpenAI へ送信されます
+- このアプリ自身は録音、文字起こし、面接履歴を DB やファイルへ保存しません
+- デプロイ先や OpenAI におけるログ・データの取り扱いは、各環境の設定と規約に従います
+- 会社名、顧客名、未公開案件、個人情報、認証情報などの機密情報を入力しないでください
+- 公開運用では、プライバシーポリシー、利用規約、問い合わせ先を運営者が別途提示してください
+
+## 公開前チェック
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm audit --audit-level=moderate
+```
+
+GitHub Actions でも同じ検査を実行します。依存関係の警告を無視した状態でデプロイしないで
+ください。また、本リポジトリにはライセンスを意図的に同梱していません。再利用を許可する
+場合は、権利を保有していることを確認したうえで適切な `LICENSE` を追加してください。
 
 ## 構成
 

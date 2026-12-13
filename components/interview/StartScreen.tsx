@@ -112,7 +112,13 @@ export function StartScreen({
         className="text-muted"
         style={{ fontSize: 12, marginTop: 8, maxWidth: "56ch" }}
       >
-        面接中の音声は、会話と文字起こしのためにAIの処理に送信されます。録音は保存されません。
+        面接中の音声と文字起こしは、会話とフィードバック生成のためOpenAIへ送信されます。このアプリ自身は録音や面接履歴を保存しません。
+      </p>
+      <p
+        className="text-muted"
+        style={{ fontSize: 12, marginTop: 8, maxWidth: "56ch" }}
+      >
+        会社名、顧客名、未公開案件、認証情報などの機密情報は話さないでください。「面接を始める」を押すと、このデータ送信に同意したものとして扱います。
       </p>
     </div>
   );

@@ -2,11 +2,26 @@ import { NextResponse } from "next/server";
 
 import { parseEvaluationRequest } from "@/lib/interview/validation";
 import { generateEvaluation } from "@/lib/openai/evaluation";
+import { guardRequest } from "@/lib/security/request-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const guard = guardRequest(request, "evaluation");
+  if (!guard.ok) {
+    return NextResponse.json(
+      { error: guard.status === 429 ? "rate_limited" : "forbidden" },
+      {
+        status: guard.status,
+        headers:
+          guard.status === 429
+            ? { "Retry-After": String(guard.retryAfterSeconds) }
+            : undefined,
+      },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -27,8 +42,8 @@ export async function POST(request: Request) {
     return NextResponse.json(evaluation, {
       headers: { "Cache-Control": "no-store" },
     });
-  } catch (error) {
-    console.error("[interview/evaluate]", error);
+  } catch {
+    console.error("[interview/evaluate] upstream request failed");
     return NextResponse.json({ error: "evaluation_failed" }, { status: 502 });
   }
 }
